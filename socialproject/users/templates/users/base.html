@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'users/style.css' %}">
+    <link rel="stylesheet" href="{% static 'users/styles.css' %}">
+    <script
+    src="https://code.jquery.com/jquery-3.7.1.js"
+    integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+    crossorigin="anonymous"></script>
+    <title>Document</title>
+</head>
+<body>
+    <nav class="shadow-lg">
+        <div class="px-4 mx-auto">
+            <div class="flex justify-between">
+            <!-- website logo -->
+                <div>
+                    <a href="" class="flex">
+                        <img class="mr-2" src="{% static 'users/images/logo.png' %}" alt="logo" >
+                        <span class="font-semibold text-5xl text-gray-500 my-2">Social Post App</span>
+                    </a>
+                </div>
+            <!-- website items -->
+                <div class="flex px-4">
+                    {% if request.user.is_authenticated %}
+                    <a class="py-4 px-4 text-3xl text-gray-500 font-semibold" href="{% url 'feed' %}">Feed</a>
+                    <a class="py-4 px-4 text-3xl text-gray-500 font-semibold" href="{% url 'index' %}">My Post</a>
+                    <a class="py-4 px-4 text-3xl text-gray-500 font-semibold" href="{% url 'post_create' %}">Add Post</a>
+                    <a class="py-4 px-4 text-3xl text-gray-500 font-semibold" href="{% url 'edit' %}">Profile</a>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <a href=""></a>
+                        <button class="py-4 px-4 text-3xl text-gray-500 font-semibold" type="submit">Logout</button>
+                    </form>
+                    {% else %}
+                    <a class="py-4 px-4 text-3xl text-gray-500 font-semibold" href="{% url 'login' %}">Login</a>
+                    <a class="py-4 px-4 text-3xl text-gray-500 font-semibold" href="{% url 'register' %}">Register</a>
+                    {% endif %}    
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {% block body %}
+
+    {% endblock %}
+</body>
+</html>

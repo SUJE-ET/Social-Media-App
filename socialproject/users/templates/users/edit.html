@@ -1,0 +1,38 @@
+{% extends "users/base.html" %}
+
+{% block body %}
+
+<div >
+    <h1 class=" text-center font-semibold text-4xl text-blue-500 m-5 mt-10">👉 Edit your profile 👈</h1>
+    <div class=" flex justify-center">
+        <form method="POST" class="bg-grey-200 shadow-md w-2/5 rounded px-8 pt-6 pb-8 mb-4" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-2">
+            <label class="block text-grey-500 text-lg font-semibold mb-2" for="">First Name</label>
+            <div class="shadow appearance-none border rounded  py-2 px-3 mr-10">{{user_form.first_name}}</div> 
+        </div>
+        <div class="mb-2">
+            <label class="block text-grey-500 text-lg font-semibold mb-2" for="">Last Name</label>
+            <div class="shadow appearance-none border rounded  py-2 px-3 mr-10">{{user_form.last_name}}</div> 
+        </div>
+        <div class="mb-2">
+            <label class="block text-grey-500 text-lg font-semibold mb-2" for="">Email</label>
+            <div class="shadow appearance-none border rounded  py-2 px-3 mr-10">{{user_form.email}}</div> 
+        </div>
+        <div class="mb-2">
+            <label class="block text-grey-700 text-lg font-semibold mb-2" for="">Profile Picture</label>
+            <div class=" border rounded  py-2 px-3 mr-10">{{profile_form.image}}</div> 
+        </div>
+        <button class="text-white bg-blue-500 px-5 rounded-lg py-2 mt-5" type="submit">Submit</button>
+        
+    </form>
+    
+</div>
+<div class="text-center p-5">
+    <a class="text-indigo-500" href="{% url 'password_change' %}">Click here to change password</a>
+
+</div>
+
+</div>
+
+{% endblock %}

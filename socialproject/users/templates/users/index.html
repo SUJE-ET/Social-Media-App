@@ -1,0 +1,38 @@
+{% extends 'users/base.html' %}
+{% load static %}
+{% block body %}
+<div class="flex justify-center">
+    <h2 class="font-bold text-3xl mt-5 p-10 text-gray-500">My Posts</h2>
+</div>
+<div class="grid mx-50 p-4 grid-cols-1">
+    {%  for post in posts %}
+    <a class="mb-10" href="#">
+        
+        <div class="rounded overflow-hidden w-[1080px] h-[840px] bg-white shadow-lg">
+            <div class="user-container flex my-3 p-5">
+                <img class="w-16 h-16 rounded-full object-cover" src="{{profile.image.url}}" alt="">
+                <div class="mx-3 my-3 font-bold"><span class="text-2xl text-indigo-500">{{post.user}}</span></div>
+            </div>
+            <img class="rounded-md object-cover" src="{{post.image.url}}" alt="">
+        </div>
+        <div class="px-6 py-4">
+            <div class="icon-container flex gap-3">
+                <img class="w-16 h-16" src="{% static 'users/images/like.png' %}" alt="like">
+                <img class="w-16 h-16" src="{% static 'users/images/comment.png' %}" alt="comment">
+                <img class="w-16 h-16" src="{% static 'users/images/share_.png' %}" alt="share">
+
+            </div>
+        
+        </div>
+        <div class="px-8">
+            <div class="font-bold text-2xl mb-2">{{post.title}}</div>
+            <p class="text-gray-500 text-lg">{{post.caption}}</p>
+        </div>
+        
+    </a>
+
+    {% endfor %}
+</div>
+
+
+{% endblock %}

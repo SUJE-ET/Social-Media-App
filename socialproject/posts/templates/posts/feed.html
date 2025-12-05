@@ -1,0 +1,89 @@
+{% extends 'users/base.html' %}
+{% load static %}
+{% block body %}
+<div class="flex justify-center">
+    <h2 class="font-bold text-3xl mt-5 p-10 text-gray-500">Feeds</h2>
+</div>
+<div class="grid mx-50 p-4 grid-cols-1">
+    {%  for post in posts %}
+    <a class="mb-10" href="#">
+        
+        <div class="rounded overflow-hidden w-[1080px] h-[840px] bg-white shadow-lg">
+            <div class="user-container flex my-3 p-5">
+                <img class="w-16 h-16 rounded-full object-cover" src="{{post.user.profile.image.url}}" alt="">
+                <div class="mx-3 my-3 font-bold"><span class="text-2xl text-indigo-500">{{post.user}}</span></div>
+            </div>
+            <img class="rounded-md object-cover" src="{{post.image.url}}" alt="">
+        </div>
+        <div class="px-6 py-4">
+            <div class="icon-container flex gap-3">
+                <a id="{{post.id}}" class="btn-like">
+                    {% if request.user in post.liked_by.all %}
+                        <img class="w-16 h-16" src="{% static 'users/images/red_like.png' %}" alt="like">
+                    {% else %}
+                        <img class="w-16 h-16" src="{% static 'users/images/like.png' %}" alt="like">
+                    {% endif %}
+                </a>
+                
+                <img class="w-16 h-16" src="{% static 'users/images/comment.png' %}" alt="comment">
+                <img class="w-16 h-16" src="{% static 'users/images/share_.png' %}" alt="share">
+
+            </div>
+            <div>
+                {% if post.liked_by.count == 0 %}
+                {% elif post.liked_by.count >= 1 %}
+                    {{post.liked_by.count}} Peoples likes this
+                {% endif %}
+            </div>
+        
+        </div>
+        <div class="px-8 pb-5">
+            <div class="font-bold text-2xl mb-2">{{post.title}}</div>
+            <p class="text-gray-500 text-lg">{{post.caption}}</p>
+        </div>
+        <div class="px-6 py-3">
+            <label class="block font-bold text-2xl text-blue-400 pb-2">Comments</label>
+            <div class="border rounded p-4 w-2/3">
+                {% for comment in post.comments.all %}
+                <b>{{comment.posted_by}}: </b>{{ comment.body }}
+                <br>
+                {% endfor %}
+                <form method="post" class="mt-5">
+                    {% csrf_token %}
+                    <div class="flex items-center space-x-4 w-2/3">
+                        <div class="shadow appearance-none border rounded py-2 px-3 w-100">{{ comment_form.body}}</div>
+                        <button class="bg-green-500 text-white px-5 py-2 rounded" type="submit">Add</button>
+                        <input type="hidden" name="post_id" id="post_id" value="{{post.id}}">
+                        <input type="hidden" name="posted_by" id="posted_by" value="{{request.user}}">
+                    </div>
+
+                </form>
+            </div>
+            <div class="px-6 py-4">
+                
+            </div>
+        </div>
+        
+    <br>
+    <br>
+    <br>
+    </a>
+
+    {% endfor %}
+</div>
+<script type="text/javascript">
+    // console.log('this is working')
+    window.CSRF_TOKEN = "{{ csrf_token }}"
+    $(document).on("click",".btn-like", function(){
+        var post_id = this.id;
+        $.ajax({
+            method:"POST",
+            url:"/posts/liked/",
+            data:{post_id:post_id, csrfmiddlewaretoken:window.CSRF_TOKEN}
+        })
+        window.location.href='/posts/feed/'
+    })
+</script>
+
+
+{% endblock %}
